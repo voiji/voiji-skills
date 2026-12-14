@@ -1,0 +1,8 @@
+{
+  "name": "voiji-skills",
+  "description": "Seven agent skills: find value a project already paid for (latent-affordances, affordance-probe), audit whether a passing check was earned (earn-the-green), make deferred work come back (park-with-a-condition), collapse duplicate derivations (one-fact-one-place), find and replace dark patterns in UIs (luminous), and find docs that a change made untrue (doc-drift-review).",
+  "version": "0.1.0",
+  "author": { "name": "voiji" },
+  "license": "MIT",
+  "keywords": ["skills", "code-review", "verification", "technical-debt", "strategy", "dark-patterns"]
+}

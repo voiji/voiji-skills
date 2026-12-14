@@ -1,0 +1,15 @@
+{
+  "name": "voiji-skills",
+  "owner": { "name": "voiji" },
+  "description": "Agent skills by voiji.",
+  "plugins": [
+    {
+      "name": "voiji-skills",
+      "source": "./",
+      "description": "Seven agent skills: latent-affordances, affordance-probe, earn-the-green, park-with-a-condition, one-fact-one-place, luminous, and doc-drift-review.",
+      "version": "0.1.0",
+      "author": { "name": "voiji" },
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* Normally formatted CSS: every block spans several lines. */
+.decline-btn {
+  pointer-events: none;
+}
+.service-fee {
+  display: none;
+}
+.renewal-terms {
+  font-size: 6px;
+}
+.modal-close {
+  width: 8px;
+}
+.no-thanks-link {
+  opacity: 0.35;
+}
+.unsubscribe-link {
+  font-size: 0.4rem;
+}

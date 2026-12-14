@@ -1,0 +1,80 @@
+#!/bin/sh
+# Checks that this repository agrees with itself.
+# Run it before a push: sh scripts/check.sh. CI runs the same file.
+#
+# Every check prints what it counted or compared. A check that printed nothing did not run.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+
+fail=0
+ok() { printf 'ok    %s\n' "$*"; }
+bad() {
+	printf 'FAIL  %s\n' "$*"
+	fail=1
+}
+
+# 1. latent-affordances and affordance-probe each hold a copy of references/lenses.md, so that
+#    each skill installs alone. The copies must stay identical.
+a=skills/latent-affordances/references/lenses.md
+b=skills/affordance-probe/references/lenses.md
+if [ ! -f "$a" ] || [ ! -f "$b" ]; then
+	bad "lenses.md: a copy is missing ($a, $b)"
+elif cmp -s "$a" "$b"; then
+	ok "lenses.md: the 2 copies are identical"
+else
+	bad "lenses.md: the 2 copies differ. Copy your change to the other file."
+fi
+
+# 2. Every skill has a SKILL.md, its name matches its directory, and the README and the plugin
+#    manifest both name it.
+count=0
+for dir in skills/*/; do
+	name=$(basename "$dir")
+	count=$((count + 1))
+	if [ ! -f "$dir/SKILL.md" ]; then
+		bad "$name: no SKILL.md"
+		continue
+	fi
+	declared=$(sed -n 's/^name: *//p' "$dir/SKILL.md" | head -1)
+	[ "$declared" = "$name" ] || bad "$name: SKILL.md declares the name '$declared'"
+	grep -q "\`$name\`" README.md || bad "$name: the README table does not list it"
+	grep -q "$name" .claude-plugin/plugin.json || bad "$name: plugin.json does not name it"
+done
+if [ "$count" -eq 0 ]; then
+	bad "skills: found no skill directories"
+else
+	ok "skills: checked $count directories"
+fi
+
+# 3. The manifests are valid JSON, and the luminous detector passes its own fixtures.
+if command -v node >/dev/null 2>&1; then
+	for manifest in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+		if node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$manifest" 2>/dev/null; then
+			ok "$manifest: valid JSON"
+		else
+			bad "$manifest: not valid JSON"
+		fi
+	done
+	if out=$(node skills/luminous/scripts/detect.mjs --self-test 2>&1); then
+		passed=$(printf '%s\n' "$out" | grep -c '^ *ok ')
+		if [ "$passed" -gt 0 ]; then
+			ok "luminous self-test: $passed checks passed"
+		else
+			bad "luminous self-test: exited 0 but reported no passing checks"
+		fi
+	else
+		printf '%s\n' "$out" | tail -20
+		bad "luminous self-test: failed"
+	fi
+elif [ "${CI:-}" = "true" ]; then
+	bad "node is not installed, so the manifests and the luminous self-test were not checked"
+else
+	printf 'skip  node is not installed: manifests and luminous self-test not checked\n'
+fi
+
+if [ "$fail" -eq 0 ]; then
+	printf '\nall checks passed\n'
+else
+	printf '\nsome checks failed\n'
+fi
+exit "$fail"
