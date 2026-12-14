@@ -2,7 +2,7 @@
 
 Purpose: give findings a regulatory anchor, so that fixes can be justified upstream. This is orientation, not legal advice.
 
-Last reviewed: 4 December 2026. Laws in this area changed several times in 2025–2026, and more is pending. The justification of a finding can depend on the current status of a specific rule. In that case, look up that status (web search) before you cite the rule in a deliverable. Flag anything jurisdiction-critical for the team's counsel. Entries marked *pending* or *not in force* must never be cited as binding.
+Last reviewed: 14 December 2026. Laws in this area changed several times in 2025–2026, and more is pending. The justification of a finding can depend on the current status of a specific rule. In that case, look up that status (web search) before you cite the rule in a deliverable. Flag anything jurisdiction-critical for the team's counsel. Entries marked *pending* or *not in force* must never be cited as binding.
 
 Pattern ids below are taxonomy ids (taxonomy.md).
 
@@ -36,9 +36,9 @@ Pattern ids below are taxonomy ids (taxonomy.md).
 
 ## Elsewhere (spot anchors)
 
-- India: the CCPA Guidelines for Prevention and Regulation of Dark Patterns (2023) enumerate and prohibit 13 named patterns. The first seven are false urgency, basket sneaking, confirmshaming, forced action, subscription traps, interface interference, and bait-and-switch. The other six are drip pricing, disguised ads, nagging, trick wording, SaaS billing traps, and rogue malware.
+- India: the CCPA Guidelines for Prevention and Regulation of Dark Patterns (2023) enumerate and prohibit 13 named patterns. The first seven are false urgency, basket sneaking, confirmshaming, forced action, subscription traps, interface interference, and bait-and-switch. The other six are drip pricing, disguised ads, nagging, trick question, SaaS billing, and rogue malwares.
 - UK: the DMCC Act 2024 gives the CMA direct fining power for unfair commercial practices, including drip pricing and fake reviews. Its subscription-contract regime has its own commencement timetable. Find out what is in force.
-- Children's markets: COPPA (US), and the UK/California Age-Appropriate Design Codes. Engagement-maximizing and nudge patterns aimed at minors draw heightened scrutiny. If the audience includes children, bump severity one level.
+- Children's markets: COPPA (US), the UK Age appropriate design code, and the California Age-Appropriate Design Code Act. The California act is only partly in force. After the Ninth Circuit ruling of March 2026 in *NetChoice v. Bonta*, its dark-patterns prohibition stays enjoined, so do not cite that provision as binding. Engagement-maximizing and nudge patterns aimed at minors draw heightened scrutiny. If the audience includes children, bump severity one level.
 
 ## Using this in findings
 
