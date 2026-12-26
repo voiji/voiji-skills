@@ -2,14 +2,10 @@
 
 An audit answers three questions with evidence. *What does this interface make users believe that is false? What does it make them do that they did not choose? How hard is the honest choice, compared to the profitable one?* Work in four passes, cheapest first. The passes below assume code. For a live URL, a screenshot or a design file, read targets.md first. It tells you which passes apply and what counts as evidence.
 
-## Pass 1 — deterministic scan
+## Pass 1 — scan
 
-```
-node <skill-dir>/scripts/detect.mjs <target> --json
-```
-
-Triage the output:
-- `certain` findings go into the report with the excerpt as evidence, but only after you look at the line. The scanner is regex-based. One glance verifies that the match is what the rule says it is.
+Do the scan that SKILL.md describes, with the detector or by reading. Triage the matches:
+- `certain` findings go into the report with the excerpt as evidence, but only after you look at the line. A scan matches patterns, not meaning. One glance verifies that the match is what the rule says it is.
 - `likely` findings: read the surrounding code/copy once to rule out the false-positive case that the rule notes. Then report or drop.
 - `signal` findings are leads, not findings. Each one names the fact that will prove it (is this count bound to data? is the deadline real?). Chase the fact. Report only what you verify, and say what you verified.
 
@@ -52,7 +48,7 @@ Use the finding block format from SKILL.md, ordered by severity. Then:
 
 When the target is a change set, not a codebase:
 
-- Scan only changed files: `git diff --name-only <base>... | xargs node <skill-dir>/scripts/detect.mjs --fail-on high` (the scanner skips deleted files with a warning). Report only patterns that the diff introduces or worsens. On a codebase with existing findings, gate with `--baseline` so that only new findings fail. Put pre-existing findings in a one-line footnote ("3 pre-existing issues out of scope: run a full audit"), not in the review.
+- Scan only changed files (`git diff --name-only <base>...`). Report only patterns that the diff introduces or worsens. Put pre-existing findings in a one-line footnote ("3 pre-existing issues out of scope: run a full audit"), not in the review.
 - The bar for blocking: any `critical`, or any `high` at `certain`/`likely` confidence. `signal` findings become questions to the author, not blocks ("is this deadline server-backed?").
 - Review comments use finding blocks. For a mechanical fix (unchecking a box, deleting a shame line), they also add the minimal patch inline. Make accepting the fix cheaper than arguing.
 - Watch for pattern-by-increment. A diff that only adds one retention screen is innocuous, unless the cancel flow already has three. Examine the flow that the diff touches, not only the lines.

@@ -72,6 +72,28 @@ else
 	printf 'skip  node is not installed: manifests and luminous self-test not checked\n'
 fi
 
+# 4. directory-plugin/ is what scripts/build-directory.sh makes from skills/, and it holds only
+#    file types that the Claude plugin directory accepts from a community plugin.
+tmp=$(mktemp -d)
+if sh scripts/build-directory.sh "$tmp" >/dev/null && cp directory-plugin/README.md "$tmp/" &&
+	diff -r "$tmp" directory-plugin; then
+	ok "directory-plugin: $(find directory-plugin -type f | wc -l | tr -d ' ') files match the build"
+else
+	bad "directory-plugin: out of date. Run: sh scripts/build-directory.sh"
+fi
+rm -rf "$tmp"
+refused=$(find directory-plugin -type f ! -name '*.md' ! -name plugin.json ! -name icon.png ! -name LICENSE)
+shebang=$(find directory-plugin -type f ! -name '*.png' -exec sh -c 'head -n 1 "$1" | grep -q "^#!" && echo "$1"' _ {} \;)
+if [ -n "$refused$shebang" ]; then
+	bad "directory-plugin: the directory refuses these files: $refused $shebang"
+else
+	ok "directory-plugin: no scripts or refused file types"
+fi
+for dir in skills/*/; do
+	name=$(basename "$dir")
+	grep -q "\`$name\`" directory-plugin/README.md || bad "$name: directory-plugin/README.md does not list it"
+done
+
 if [ "$fail" -eq 0 ]; then
 	printf '\nall checks passed\n'
 else

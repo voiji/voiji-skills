@@ -202,7 +202,7 @@ If a pattern sits on the line, grade it `signal`. Say which fact resolves it, fo
 
 ## Scanner rule index
 
-The table gives every rule that `scripts/detect.mjs` can emit, the pattern that it maps to, and the grade that it reports. A rule can lower its own confidence for weaker evidence (noted below). `signal` never fails `--fail-on`.
+The table gives every scanner rule, the pattern that it maps to, and the grade that it reports. For a scan by hand, use it as the list of signs to search for. A rule can lower its own confidence for weaker evidence (noted below). `signal` never fails a gate.
 
 | Rule id | Pattern | Severity / confidence | Notes |
 |---|---|---|---|
