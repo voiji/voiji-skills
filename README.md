@@ -78,8 +78,9 @@ sh scripts/build-directory.sh
 ```
 
 Only `directory-plugin/README.md` is written by hand. The checks fail if the
-rest of the copy is out of date, or if it holds a file type that the directory
-refuses. To submit, enter `directory-plugin` as the plugin path.
+rest of the copy is out of date, or if it holds a file type or a kind of text
+that the directory refuses, such as a shell command or an install step. Say
+what to do in words instead. To submit, enter `directory-plugin` as the plugin path.
 
 The `luminous` detector has a self-test. Run it after every change to a rule:
 

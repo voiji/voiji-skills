@@ -19,13 +19,13 @@ Each skill works alone, but the set is stronger together.
 
 ## What the plugin contains
 
-The plugin contains only instructions in Markdown. It has no scripts, hooks, or
-MCP servers. It asks for no credentials, and it sends no data to its author.
+The plugin contains only instructions in Markdown and an icon. It runs nothing
+by itself, and it sends no data to its author.
 The skills guide Claude, which uses the tools that you already allow, for
 example to read files and git history.
 
 The [source repository](https://github.com/voiji/voiji-skills) also holds a
-version of `luminous` with a detector script. In this version, Claude does that
+version of `luminous` with an automatic detector. In this version, Claude does that
 scan by reading.
 
 ## License

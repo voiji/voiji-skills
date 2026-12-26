@@ -30,8 +30,8 @@ fact. This skill is the documentation half of the one-fact-one-place skill.
 ## Who does the reading
 
 A fresh reader does this better than the author of the change. If you can
-start a subagent, give it this file, the diff, and read-only tools (read,
-search, list files), and nothing else from your session. If you cannot, do the
+hand the review to a separate reader, give that reader this file, the diff, and
+read-only tools (read, search, list files), and nothing else from your session. If you cannot, do the
 review yourself. Work from the diff and the files, not from your memory of what
 you wrote.
 
@@ -39,10 +39,11 @@ you wrote.
 
 Use what the request names. Otherwise, use one of these:
 
-- uncommitted work: `git diff HEAD`, plus any new untracked files, read in
-  full
-- a branch or a pull request: `git diff <base>...HEAD`
-- one commit: `git show <sha>`
+- uncommitted work: the git diff against the last commit, staged changes
+  included, plus any new untracked files, read in full
+- a branch or a pull request: the git diff from the point where the branch left
+  its base
+- one commit: its message and its diff
 
 For a long diff, read it in parts until you read all of it. Split a diff of
 many large files by file, and review each piece. Do not skim the whole diff at

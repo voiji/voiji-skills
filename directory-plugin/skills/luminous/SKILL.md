@@ -148,7 +148,7 @@ There are two ways to do it:
 - By reading. If that file does not exist, scan by hand. Open the scanner rule
   index at the end of [references/taxonomy.md](references/taxonomy.md). Search
   the target for the signs of each rule, and grade each match as the index
-  says. Do not look for a script, and do not download one.
+  says. Do not look for a script, here or anywhere else.
 
 In the reference files, "run the scanner" and "run the detector" mean this
 step. Say in the report which way you used. A scan by hand can miss a match, so
@@ -156,8 +156,8 @@ never report it as a detector result.
 
 The scan looks for these things:
 
-- literal pre-checked controls, and controls with a true default state
-  (`useState(true)`, `$state(true)`, `ref(true)`)
+- literal pre-checked controls, and controls whose state starts as true in
+  React, Svelte, or Vue
 - CSS rule blocks, inline styles, and Tailwind-style utility classes
 - copy, including locale JSON
 

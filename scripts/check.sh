@@ -89,6 +89,15 @@ if [ -n "$refused$shebang" ]; then
 else
 	ok "directory-plugin: no scripts or refused file types"
 fi
+# The directory also refuses commands, install steps, variables, and names of agent or settings
+# files in the text. Its word list is not published, so this covers only the kinds that it names.
+words='CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.env|subagent|SessionStart|\b(npm|npx|pnpm|yarn|pip|brew|curl|wget|sudo|bash|hooks?|install(s|ed|er|ers)?|downloads?)\b|`git |[` ]--[a-z]|\$[A-Za-z_{(]|&#?[a-z0-9]+;'
+if hits=$(grep -rnEi --include='*.md' --include='*.json' "$words" directory-plugin); then
+	printf '%s\n' "$hits"
+	bad "directory-plugin: the directory can refuse the text above. Say it in words in skills/."
+else
+	ok "directory-plugin: no commands, install steps, variables, or agent file names in the text"
+fi
 for dir in skills/*/; do
 	name=$(basename "$dir")
 	grep -q "\`$name\`" directory-plugin/README.md || bad "$name: directory-plugin/README.md does not list it"

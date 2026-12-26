@@ -36,8 +36,9 @@ The exit code is not the verdict. The counts that the run prints are the
 verdict.
 
 - A test script printed `error: Script not found` and exited with 0.
-- `grep -c` exits with 1 for zero matches. In a chain with `&&`, a successful
-  step can then skip the next command without a word.
+- When grep counts matches, it exits with 1 for zero matches. In a chain where
+  each step needs the success of the last one, a successful step can then skip
+  the next step without a word.
 - A linter can exit with 0 and report 136 warnings.
 - A wrong subcommand can print the usage text and exit with 0. A run with zero
   tests then looks like a pass.
@@ -46,9 +47,9 @@ Find the line where the tool says what it did, such as `N passed`, `M files`,
 or `0 findings`. Read that line. If the tool prints no such line, that is a
 finding by itself.
 
-Never take an exit code through a pipe. `cmd | head` reports the status of
-`head`, not of `cmd`. If you must use a pipe, capture the status first, or use
-`PIPESTATUS`.
+Never take an exit code through a pipe. A pipe reports the status of its last
+stage, not of the check that feeds it. If you must use a pipe, capture the
+status of the check first, or read the status of each stage.
 
 ### 2. Did it measure anything?
 

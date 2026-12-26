@@ -39,7 +39,7 @@ disagree?"
 5. Add an allowlist entry with a written reason. This is the last resort. It
    needs a testable retirement condition (see the park-with-a-condition skill).
 
-Never use an invalidation hook. A rule like "update B after A changes" is a
+Never rely on a rule to update the copies by hand. A rule like "update B after A changes" is a
 third thing to keep in sync. It fails in the same way as the first two.
 
 ## When a copy can stay
