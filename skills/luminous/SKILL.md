@@ -138,59 +138,36 @@ Without code, you cannot test truthfulness, for example whether a stock count
 is real. Grade those claims `signal`, and state the exact question that the
 team must answer.
 
-## Deterministic detector
+## The scan
 
-`scripts/detect.mjs` scans HTML, JSX/TSX, Svelte, Vue, Astro, MDX, JS/TS,
-CSS/SCSS, and JSON locale files. It has 27 rules and no dependencies. It needs
-no LLM and no API key, and it works in CI. It needs Node 18 or later.
+Every audit, fix, and code review starts with a scan for the mechanical signs.
+There are two ways to do it:
 
-```
-node <skill-dir>/scripts/detect.mjs <file-or-dir> [more targets]   # human-readable report
-node <skill-dir>/scripts/detect.mjs <dir> --json                    # machine output
-node <skill-dir>/scripts/detect.mjs <dir> --fail-on high            # CI gate
-node <skill-dir>/scripts/detect.mjs <dir> --write-baseline .luminous-baseline.json
-node <skill-dir>/scripts/detect.mjs <dir> --baseline .luminous-baseline.json --fail-on high
-node <skill-dir>/scripts/detect.mjs --self-test                     # bundled fixtures
-```
+- With the detector. If `references/detector.md` exists in this skill, the copy
+  bundles a detector script. Read that file, and run the script.
+- By reading. If that file does not exist, scan by hand. Open the scanner rule
+  index at the end of [references/taxonomy.md](references/taxonomy.md). Search
+  the target for the signs of each rule, and grade each match as the index
+  says. Do not look for a script, and do not download one.
 
-- Exit codes: 0 means clean, 1 means that the run reached the threshold, 2
-  means a usage error (an unknown flag or an invalid severity), and 3 means
-  that the run scanned zero files.
-- The run skips a target that does not exist, and it prints a warning. So a
-  diff that deletes files does not crash the run. But a run that scans zero
-  files exits with 3 in every mode, because a scan of nothing cannot pass. The
-  message names the cause: no target exists, or the targets hold no supported
-  files.
-  For a diff that only deletes files, add `--allow-empty`.
-- `--fail-on` ignores `signal` findings. They are leads, never gates.
-- Baseline: to adopt the gate on an existing codebase, record the findings of
-  today. Then the gate fails only on new findings. Fingerprints survive line
-  shifts.
-- Suppression: for a false positive that you proved, add
-  `luminous-disable <rule-id>: reason` on the line or above it. Or add
-  `luminous-disable-file <rule-id>: reason` in the first 10 lines.
-- Test files (`*.test.*`, `*.spec.*`, `*.stories.*`, `__tests__`) are skipped,
-  unless you add `--include-tests`.
+In the reference files, "run the scanner" and "run the detector" mean this
+step. Say in the report which way you used. A scan by hand can miss a match, so
+never report it as a detector result.
 
-Run the detector first in every audit, fix, and code review. It is fast, and it
-catches the mechanical signs. It sees these things:
+The scan looks for these things:
 
 - literal pre-checked controls, and controls with a true default state
   (`useState(true)`, `$state(true)`, `ref(true)`)
 - CSS rule blocks, inline styles, and Tailwind-style utility classes
 - copy, including locale JSON
 
-It cannot see these things, so read the code for them:
+The detector cannot see these things, so read the code for them:
 
 - defaults set in another file or by the server
 - styles from a design-system component or from CSS variables
 - color contrast
 - anything across files, such as flow length or the layer of a button
 - whether a claim is true
-
-If you change a rule, add or adjust a fixture in `scripts/fixtures/` and its
-entry in `expected.json`. Then run `--self-test`. Every rule needs one case
-that must flag, and one realistic near-miss that must not flag.
 
 ## Commands
 
@@ -202,7 +179,7 @@ that must flag, and one realistic near-miss that must not flag.
 | `redesign [flow]` | Rebuild a conversion-sensitive flow honestly from the start. | [references/redesign.md](references/redesign.md) and the domain reference |
 | `rewrite [copy]` | Write honest versions of manipulative microcopy. | [references/copy.md](references/copy.md) |
 | `explain [pattern]` | Teach a pattern: its mechanism, examples, law, and honest replacement. | [references/taxonomy.md](references/taxonomy.md) |
-| `scan [target]` | Run the detector only, with no LLM analysis. | This file, section above |
+| `scan [target]` | Do the scan only, without the other audit passes. | This file, section above |
 
 Routing:
 

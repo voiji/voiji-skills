@@ -68,6 +68,19 @@ It compares the two copies of `lenses.md`. It makes sure that every skill has a
 `SKILL.md`, and that the README and the plugin manifest name it. It also runs
 the `luminous` self-test.
 
+The folder `directory-plugin/` is the copy for the Claude plugin directory,
+which accepts no scripts from a community plugin. It holds the same skills
+without the `luminous` detector, so there `luminous` scans by reading. Do not
+edit its skills. Change `skills/`, then build the copy again:
+
+```
+sh scripts/build-directory.sh
+```
+
+Only `directory-plugin/README.md` is written by hand. The checks fail if the
+rest of the copy is out of date, or if it holds a file type that the directory
+refuses. To submit, enter `directory-plugin` as the plugin path.
+
 The `luminous` detector has a self-test. Run it after every change to a rule:
 
 ```
