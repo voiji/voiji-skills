@@ -31,8 +31,8 @@ the more probably memory lost it.
 
 ## Precondition
 
-Run `git rev-list --count HEAD`. If the command fails or the count is zero, stop
-and tell the user. Without history, this skill has no evidence to read. Offer
+Count the commits in the git history of the current branch. If the count fails
+or is zero, stop and tell the user. Without history, this skill has no evidence to read. Offer
 the affordance-probe skill, which reads the code instead.
 
 ## Pass 1: from memory, frozen before any evidence
@@ -41,8 +41,8 @@ Write the reflection from what you believe now: what the project built, what is
 latent, and what is missing. Use concrete claims, with counts and names.
 
 A fresh agent usually has no beliefs about the project. In that case, use the
-institutional memory instead. That is the project's memory store and its agent
-instruction file (CLAUDE.md, AGENTS.md, or similar), and nothing else. If
+institutional memory instead. That is the project's memory store and the file
+of standing instructions that the project keeps for you, and nothing else. If
 neither exists, say so and use the README only.
 
 Read the earlier diagnoses before Pass 1, but never the earlier answers.
@@ -51,7 +51,7 @@ of repeat offenders and its method rules first. In the output, say which of
 them this run repeated. These items describe the method, not the codebase. If
 you seal them away, the same asset gets rediscovered run after run.
 
-Freeze Pass 1. Write it to a file before your first `git log` command, and
+Freeze Pass 1. Write it to a file before you read any of the git log, and
 compare against that file later. A Pass 1 that exists only in context moves
 toward Pass 2, and nobody sees it move. Then the comparison is no longer
 evidence.
@@ -60,16 +60,16 @@ evidence.
 
 First, find the size of the history:
 
-- For up to about 3000 commits, read
-  `git log --reverse --format='%h %ad %s' --date=short` in full. Start with the
-  oldest 200 commits.
-- For more commits, split the history into time windows. If your agent can
-  delegate, give each window to a subagent that returns arcs with anchor
+- For up to about 3000 commits, read the git log in full, oldest commit first.
+  Print one line for each commit: the short hash, the date, and the subject.
+  Start with the oldest 200 commits.
+- For more commits, split the history into time windows. If you can
+  delegate, give each window to a separate reader that returns arcs with anchor
   hashes.
 - Never read only the recent windows.
 
 Subject lines are an index, not the record. For the commits that anchor each
-arc, read the full message with `git show --stat <hash>`.
+arc, read the full message and the list of changed files.
 
 Also read the product and roadmap documents. Read the product document before
 you call any product fact "unknown". Then list every module root in the repo,
@@ -172,7 +172,7 @@ Save the result in two places:
 1. Put the full reflection in the durable document of the project, such as
    ROADMAP, ARCHITECTURE, or `docs/`. Use the sealed heading, with dates and
    commit anchors. If there is no clear place, ask the user where. If the
-   instruction file names a target file, make sure that the last run actually
+   standing instructions name a target file, make sure that the last run actually
    wrote to that file.
 2. Add the diff to the memory store of the project. Append it to one
    cumulative record under `## Latent-affordances diff (YYYY-MM-DD)`. Do not

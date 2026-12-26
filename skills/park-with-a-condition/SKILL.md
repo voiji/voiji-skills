@@ -99,15 +99,13 @@ where the diff is the review.
 
 A minimal ratchet as a gate step:
 
-```bash
-baseline=$(head -1 .ratchet/board-open-rows)   # line 1: the number; below it: why
-current=$(grep -c '^| open' BOARD.md || true)  # grep -c exits 1 on zero matches
-if [ "$current" -gt "$baseline" ]; then
-  echo "board grew: $current > $baseline"; exit 1
-elif [ "$current" -lt "$baseline" ]; then
-  echo "board shrank to $current: lower the baseline"
-fi
-echo "ratchet ok: $current open rows (baseline $baseline)"
+```
+baseline = the number on line 1 of the baseline file; the lines below say why
+current  = the number of open rows on the board; zero is a valid count
+
+if current is above baseline:  print "board grew: <current>, was <baseline>", and fail
+if current is below baseline:  print "board shrank to <current>: lower the baseline"
+otherwise, or after a shrink:  print "ratchet ok: <current> open rows (baseline <baseline>)"
 ```
 
 The last line is important. A gate must print what it counted (see the

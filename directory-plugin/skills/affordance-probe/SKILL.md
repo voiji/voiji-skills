@@ -30,7 +30,7 @@ Read only the surfaces that a user sees:
 - the README, the docs, the help pages, and the changelog
 - the UI routes, menus, and screens, from the router and the menu definitions,
   not from the components behind them
-- the CLI command list and its `--help` output
+- the CLI command list and its help output
 - the public API: exported entry points, documented endpoints, and schema files
 
 Write the claimed product as a list of capabilities, in the words of the

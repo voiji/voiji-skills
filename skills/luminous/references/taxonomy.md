@@ -39,7 +39,7 @@ A purchase or "free trial" silently enrolls the user in recurring billing.
 - Honest replacement: state the renewal price + date at the point of consent. Send a pre-renewal reminder email. Make cancellation as easy as signup. Expect trial starts to drop. Judge the change on revenue net of refunds, chargebacks and complaints, not on trial starts alone.
 
 ### sneaking/bait-and-switch
-The user sets out to do one thing, and the interface substitutes another. The classic example: a window-close ✕ that triggers an install.
+The user sets out to do one thing, and the interface substitutes another. The classic example: a window-close ✕ that starts an upgrade.
 - Mechanism: learned interface conventions turned against the user.
 - Detect: handlers on dismiss/close controls that do more than dismiss. Buttons whose label and action diverge.
 - Severity: high.
@@ -114,10 +114,10 @@ The decline option is worded to shame: "No thanks, I hate saving money."
 - Honest replacement: "No thanks." Nothing else. The value proposition of the offer belongs in the offer copy, not in the exit.
 
 ### interference/disguised-ads
-Ads styled as content, menu links, or download buttons.
+Ads styled as content, menu links, or buttons that offer a file.
 - Mechanism: learned-convention hijack.
-- Detect: `disguised-ad-iframe` (signal). Multiple "Download" buttons on one page where only one is real.
-- Severity: medium. High on download portals where the fake button delivers malware-adjacent installers.
+- Detect: `disguised-ad-iframe` (signal). Several buttons that offer the same file on one page, where only one is real.
+- Severity: medium. High on software portals where the fake button delivers malware-adjacent programs.
 - Honest replacement: persistent visible "Ad"/"Sponsored" labels that meet FTC native-advertising guidance (legal.md).
 
 ---

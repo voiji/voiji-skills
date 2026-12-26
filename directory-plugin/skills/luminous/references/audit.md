@@ -48,7 +48,7 @@ Use the finding block format from SKILL.md, ordered by severity. Then:
 
 When the target is a change set, not a codebase:
 
-- Scan only changed files (`git diff --name-only <base>...`). Report only patterns that the diff introduces or worsens. Put pre-existing findings in a one-line footnote ("3 pre-existing issues out of scope: run a full audit"), not in the review.
+- Scan only the files that changed since the base branch. Report only patterns that the diff introduces or worsens. Put pre-existing findings in a one-line footnote ("3 pre-existing issues out of scope: run a full audit"), not in the review.
 - The bar for blocking: any `critical`, or any `high` at `certain`/`likely` confidence. `signal` findings become questions to the author, not blocks ("is this deadline server-backed?").
 - Review comments use finding blocks. For a mechanical fix (unchecking a box, deleting a shame line), they also add the minimal patch inline. Make accepting the fix cheaper than arguing.
 - Watch for pattern-by-increment. A diff that only adds one retention screen is innocuous, unless the cancel flow already has three. Examine the flow that the diff touches, not only the lines.
