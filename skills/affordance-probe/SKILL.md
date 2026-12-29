@@ -1,27 +1,27 @@
 ---
 name: affordance-probe
 description: >-
-  When the user wants to find value that a codebase holds but does not offer,
-  use this skill. It finds capabilities that the code can perform but that no
-  README, UI, CLI, or API exposes. It works without git history. It writes two
-  passes: first what the product claims, then what the code can do. The
-  difference is the surplus. Typical requests: "what can this code already do
-  that we do not use", "probe the features", "find hidden capabilities", "what
-  is built but not exposed". For a reflection based on git history, use the
-  latent-affordances skill.
+  When the user wants to find value that a codebase holds but does not use or
+  offer, use this skill. It compares what the product claims with what the code
+  can do. With git history, it can also find what the team built and forgot.
+  Typical requests: "what can this code already do that we do not use", "find
+  hidden capabilities", "what is built but not exposed", "reflect on what we
+  built", "what did we forget we can do", "what is this project becoming".
 ---
 
 # Affordance probe: latent affordances found in the code
 
-This skill is a sibling of the latent-affordances skill. It uses the same
-method with different evidence. That skill compares what memory holds with what
-the git history holds. This skill compares what the product claims with what
-the code can do. Surplus is a capability that the code has and that no user
-surface offers. The project paid for it, and only plumbing is missing.
+This skill compares what the product claims with what the code can do. Surplus
+is a capability that the code has and that no user surface offers. The project
+paid for it, and only plumbing is missing.
 
 The skill needs no git history and no project memory. It works on a fresh
 clone, a squashed import, or an inherited codebase. Use it on your own project
 too, to get the answer from the code instead of from the team.
+
+If the user asks for a reflection on what the project built, forgot, or is
+becoming, and the project has git history, also do the pass in
+`references/history.md`. Do it after Pass 1 and before Pass 2.
 
 ## Pass 1: the claimed product, frozen before you read code
 
@@ -91,7 +91,7 @@ and it is urgent.
 
 ## The lenses
 
-Apply `references/lenses.md` to the Pass 2 inventory. It holds four lenses:
+Apply `references/lenses.md` to the inventory. It holds four lenses:
 engine inventory, ranked latent reuse, the scissors test, and non-goals. If you
 find a duplicate on the way, give it to the one-fact-one-place skill. Note it
 in one line and continue.
@@ -108,10 +108,17 @@ order:
 3. One thesis, or two, with the 2 or 3 gaps between the project and the thesis.
 4. The non-goals, each with a condition.
 
+If you did the history pass, mark the surplus items that the team forgot. Then
+add the convergence debt and the values between parts 2 and 3.
+
 Save the result under the exact heading `## Affordance probe (YYYY-MM-DD)` in
 the durable document of the project. If there is no clear place, ask the user
-where. A later run of this skill or of latent-affordances treats the text under
-that heading as an earlier answer, and skips it.
+where.
+
+A later run must not copy the answer of an earlier run. If you find a section
+under that heading, or under a heading that starts with `Latent-affordances
+reflection` or `Reflection` and has a date, skip its text. If you read some of
+it by accident, say so in the output.
 
 ## Anti-patterns
 

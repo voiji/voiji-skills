@@ -1,14 +1,13 @@
 # voiji-skills
 
-Seven agent skills. Each skill turns a failure that happened in real agent work
+Six agent skills. Each skill turns a failure that happened in real agent work
 into a method that an agent can follow.
 
 ## The skills
 
 | Skill | What it does |
 |---|---|
-| `latent-affordances` | Compares what the team remembers with what the git history records. The gap shows capabilities that the project paid for and forgot. |
-| `affordance-probe` | Compares what the product claims with what the code can do. It works without git history. |
+| `affordance-probe` | Compares what the product claims with what the code can do. With git history, it also finds what the team built and forgot. |
 | `earn-the-green` | Audits a passing test, gate, or CI run before anyone relies on it. |
 | `park-with-a-condition` | Makes deferred work come back, because each deferral names a condition that a script can test. |
 | `one-fact-one-place` | Finds one fact computed in two places, where the copies can silently disagree. |

@@ -3,7 +3,7 @@
 This file is present only in copies of the skill that bundle the detector.
 
 `scripts/detect.mjs` scans HTML, JSX/TSX, Svelte, Vue, Astro, MDX, JS/TS,
-CSS/SCSS, and JSON locale files. It has 27 rules and no dependencies. It needs
+CSS/SCSS, and JSON locale files. It has 28 rules and no dependencies. It needs
 no LLM and no API key, and it works in CI. It needs Node 18 or later.
 
 ```

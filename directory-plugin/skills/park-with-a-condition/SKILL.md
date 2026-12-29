@@ -24,14 +24,10 @@ Here is an example of the failure, from a suppression file:
 // delete this override when that lands.
 ```
 
-Nobody ever created that branch. A different change fixed the defect. The lint
-rule stopped firing. The override and its 25 lines of justification stayed for
-weeks.
-
-It stayed because its trigger named a plan. The plan disappeared. The
-condition became true, but nothing tested the condition. The correct condition
-was `this rule no longer fires on this file`. That condition was true for weeks,
-and one command can test it.
+Nobody ever created that branch. A different change fixed the defect, and the
+lint rule stopped firing. The override stayed for weeks, because its trigger
+named a plan. The correct condition was `this rule no longer fires on this
+file`. One command can test it.
 
 A plan is a guess about the future. A condition is a fact about the present.
 Only a condition can be tested today.
@@ -44,22 +40,21 @@ Use these conditions, in this order of preference:
 - A symbol is gone: this function, flag, or branch no longer exists in the
   tree.
 - A file is gone, or a path no longer resolves.
-- A count reaches N: a ratchet, a failure count, or the size of a clone family.
+- A count reaches N: a failure count, or the size of a clone family.
 - A named test passes. "The suite" is not a name.
-- A date passes. This is the weakest condition. Use it only together with one
-  of the conditions above.
+- A date passes. This is the weakest condition. Use it only as a backstop that
+  forces a new look, together with one of the conditions above. The same is true
+  for the "defer until" date of an issue tracker.
 - `human`: a judgment call, with the question written out.
 
 When someone writes a deferral, refuse these triggers: "when X lands", "after
 the refactor", "once we have time", "in a follow-up PR", and any trigger that
 names a person or a branch.
 
-Make sure that the test actually tests. A lint rule forced on from the command
-line does not beat a suppressing `overrides` entry. The override is the parked
-item, so a simple test reports clean over everything that it must retire. Also,
-a formatter can exit with 0 and report warnings. An exit-code test then prints
-`ok` over every deferral aimed at it. Read the output of the tool, not its
-status.
+Make sure that the test can see the parked item. For example, a lint rule forced
+on from the command line does not beat a suppressing `overrides` entry. So a
+simple test reports clean over everything that it must retire. Read the output
+of the tool, not its exit status.
 
 ## Four cells, or it is not actionable
 
@@ -70,74 +65,23 @@ Every parked row needs four cells:
 3. The cost of a wrong default: who gets hurt, and how much.
 4. The condition, from the list above.
 
-A row with the first three cells and no fourth is the failure above in table
-form. It looks like diligence and acts like rot.
+A row with the first three cells and no fourth looks like diligence and acts
+like rot.
 
-## In an issue tracker
+## Where the condition lives
 
-A tracker often makes the weak form the easy form. Many trackers let you defer
-an issue until a date, and a date is the weakest condition. So follow these
-rules:
+Put the condition where a gate or a person reads it: next to the suppression, in
+the baseline file, or in the issue. Do not put it in a session scratch folder,
+because the session deletes it.
 
-- Write the testable condition in the issue, in one of the forms above.
-- Use the date only as a backstop that forces a new look, never as the
-  condition.
-- When the issue comes back, evaluate the condition. Do not just defer the
-  issue again.
+The best entry retires itself. For example, an allowlist check fails on its own
+stale rows until someone deletes them. A warning that blocks nothing can sit in
+plain text for weeks.
 
-## A board is not a log
-
-Boards grow because work streams add rows and nothing removes them. Split the
-board in two. The board holds only open rows. Closed rows move to a dated
-archive, and nobody reads the archive to make decisions.
-
-Then count the board rows, and let the count go only down. A ratchet is a
-condition too. The number can fall but cannot rise. Nobody can add a row
-without closing one, and closing a row is the only way the number moves. Put
-existing debt into the baseline, and write the reason in the baseline file,
-where the diff is the review.
-
-A minimal ratchet as a gate step:
-
-```
-baseline = the number on line 1 of the baseline file; the lines below say why
-current  = the number of open rows on the board; zero is a valid count
-
-if current is above baseline:  print "board grew: <current>, was <baseline>", and fail
-if current is below baseline:  print "board shrank to <current>: lower the baseline"
-otherwise, or after a shrink:  print "ratchet ok: <current> open rows (baseline <baseline>)"
-```
-
-The last line is important. A gate must print what it counted (see the
-earn-the-green skill).
-
-One activity can grow a board legitimately: transcription. Transcription
-records work that someone already found, but that had no durable home. Raise
-the baseline for transcription, on purpose and in writing. Never raise it to
-unblock yourself.
-
-## Durable and named
-
-Keep review reports, findings files, and ledgers in a durable place. That is
-the repository, or the issue tracker of the project. A report in a session
-scratch folder is enforced by nothing, and the session deletes it.
-
-A durable file also needs a name that something points to. A fresh session
-never opens a document that no always-loaded instruction names. Point to the
-document from the file that every session reads.
-
-Write findings to the durable file as you work, not at the end. Agents can stop
-in the middle of a task. An agent that writes as it works loses nothing.
-
-## Patterns that work
-
-- Self-retiring entries. An allowlist detects its own stale rows, and it
-  refuses to pass until someone deletes them. This pattern pushes a ratchet
-  down instead of up.
-- Conditions in the artifact, not in memory. Put the condition in a stamp, a
-  baseline file, or an annotation: a place that a gate reads.
-- Blocking instead of warning. A rotting entry can sit in plain text for weeks.
-  Visibility is not a mechanism.
+A board holds only open rows. Move closed rows to a dated archive. If the board
+only grows, add a gate that prints the number of open rows and fails when it
+rises above a recorded baseline. Raise the baseline only in writing, with the
+reason, and never to unblock yourself.
 
 ## The audit
 

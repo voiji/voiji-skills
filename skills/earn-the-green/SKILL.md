@@ -1,11 +1,11 @@
 ---
 name: earn-the-green
 description: >-
-  When a check, test, probe, gate, or CI run reports success, and someone is
-  about to rely on that success, use this skill. Use it before a merge, a
-  report, or the closing of work that depends on the pass. It audits whether
-  the pass was earned. Typical requests: "is this actually tested", "can we
-  trust this pass", "prove the test works".
+  When the user asks whether a passing check can be trusted, or when a merge, a
+  release, or the closing of an issue rests on one specific pass, use this
+  skill. It audits whether the pass was earned. Typical requests: "is this
+  actually tested", "can we trust this pass", "prove the test works". Do not use
+  it for routine test runs during development.
 ---
 
 # Earn the green
@@ -19,10 +19,13 @@ make that happen.
 
 ## Which greens to audit
 
-Always audit a green that something is about to depend on: a merge, a report to
-a person, a closed issue, or a deleted fallback. You can leave a green
-unaudited while nobody acts on it. But report it as "not audited", never as
-"passed".
+Audit a green when an action that is hard to undo rests on it: a merge, a
+release, a closed issue, or a deleted fallback. Also audit it when someone asks
+if it can be trusted, and when the check itself is new. Audit the check that
+covers the change, not the whole suite.
+
+Leave routine runs during development alone. If a report mentions a green that
+you did not audit, say "not audited", never "proven".
 
 ## The five questions, in order
 
@@ -36,9 +39,6 @@ The exit code is not the verdict. The counts that the run prints are the
 verdict.
 
 - A test script printed `error: Script not found` and exited with 0.
-- When grep counts matches, it exits with 1 for zero matches. In a chain where
-  each step needs the success of the last one, a successful step can then skip
-  the next step without a word.
 - A linter can exit with 0 and report 136 warnings.
 - A wrong subcommand can print the usage text and exit with 0. A run with zero
   tests then looks like a pass.
@@ -78,8 +78,6 @@ where the code uses the value.
   inverted new gate left every one of them green.
 - A method existed with no caller anywhere, and the board recorded the row as
   fixed. From outside, a method with no caller looks the same as a fix.
-- A fix was written as prose in a diff, and the old code stayed. The formatter
-  removed the unused import. The reported "3/3 green" measured the old oracle.
 
 The test is this: mutate the production code and watch the check go red. If it
 stays green, it is not aimed at that code. Pin the wiring, not only the method.
@@ -105,7 +103,6 @@ reachable from where the check runs.
   script in the gate set. A check that nothing runs does not exist.
 - Findings in a session scratch folder are enforced by nothing, and the
   session deletes them.
-- A verdict that nobody reads is the same as no verdict.
 
 ## Falsify, then falsify in a different way
 
@@ -138,9 +135,6 @@ merge of the detector itself is the most likely place for the defect. Examples:
 - A gate runner that enforced "one fact, one place" derived the list of browser
   gates in two places. CI stayed red for seven pushes because of the
   disagreement.
-- A census of duplicate derivations shipped its own fix with zero oracles.
-- An anti-rot gate fired on its own merge and caught eighteen rows without a
-  condition.
 - A detector for false greens matched its own source, because its pattern must
   contain the string that it looks for.
 

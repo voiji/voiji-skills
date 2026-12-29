@@ -13,19 +13,7 @@ bad() {
 	fail=1
 }
 
-# 1. latent-affordances and affordance-probe each hold a copy of references/lenses.md, so that
-#    each skill installs alone. The copies must stay identical.
-a=skills/latent-affordances/references/lenses.md
-b=skills/affordance-probe/references/lenses.md
-if [ ! -f "$a" ] || [ ! -f "$b" ]; then
-	bad "lenses.md: a copy is missing ($a, $b)"
-elif cmp -s "$a" "$b"; then
-	ok "lenses.md: the 2 copies are identical"
-else
-	bad "lenses.md: the 2 copies differ. Copy your change to the other file."
-fi
-
-# 2. Every skill has a SKILL.md, its name matches its directory, and the README and the plugin
+# 1. Every skill has a SKILL.md, its name matches its directory, and the README and the plugin
 #    manifest both name it.
 count=0
 for dir in skills/*/; do
@@ -46,7 +34,7 @@ else
 	ok "skills: checked $count directories"
 fi
 
-# 3. The manifests are valid JSON, and the luminous detector passes its own fixtures.
+# 2. The manifests are valid JSON, and the luminous detector passes its own fixtures.
 if command -v node >/dev/null 2>&1; then
 	for manifest in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
 		if node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$manifest" 2>/dev/null; then
@@ -72,7 +60,7 @@ else
 	printf 'skip  node is not installed: manifests and luminous self-test not checked\n'
 fi
 
-# 4. directory-plugin/ is what scripts/build-directory.sh makes from skills/, and it holds only
+# 3. directory-plugin/ is what scripts/build-directory.sh makes from skills/, and it holds only
 #    file types that the Claude plugin directory accepts from a community plugin.
 tmp=$(mktemp -d)
 if sh scripts/build-directory.sh "$tmp" >/dev/null && cp directory-plugin/README.md "$tmp/" &&

@@ -1,6 +1,6 @@
 # Lenses
 
-Apply the four lenses below, one after the other, to the corrected inventory
+Apply the four lenses below, one after the other, to the inventory
 from Pass 2.
 
 ## 1. Engine inventory
@@ -55,5 +55,5 @@ valid condition only as `human`, with the open question written out.
 
 ## Output budget
 
-The full reflection is about three pages long. Each ranked list has 8 items or
+The full output is about three pages long. Each ranked list has 8 items or
 fewer. The selection is the analysis.
