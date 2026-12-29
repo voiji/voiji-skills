@@ -14,7 +14,7 @@ Consent surfaces are where dark patterns meet hard law. Two instruments work tog
 
 - Asymmetric layers: accept in layer 1, reject buried in layer 2 behind "Manage options". Fix: mirror the buttons.
 - Legitimate-interest stuffing: every purpose duplicated as "legitimate interest" toggles, pre-enabled, so rejecting consent still leaves processing on. Treat pre-enabled LI toggles for ad purposes as `high`. After the *TCF* rulings, this is under active enforcement.
-- Consent walls: content blocked unless the user accepts tracking. "Consent or pay" is contested territory. Note it and cite legal.md, but do not adjudicate it.
+- Consent walls: content blocked unless the user accepts tracking. "Consent or pay" is contested territory. Note it and cite the legal reference, but do not adjudicate it.
 - Nag loops: re-prompting on every visit after rejection. A rejection persists exactly as long as an acceptance does.
 - Color-coded steering: accept in the saturated CTA color of the brand, reject in disabled-gray. Equal class means equal *apparent operability*. Emphasis via layout position is tolerable. Emphasis via feigned disabledness is not.
 - Preselection outside banners: account-creation forms with pre-checked marketing consent (`prechecked-marketing`), and privacy settings that default to public/shared. Defaults on privacy surfaces must be the protective option. This is also the GDPR data-protection-by-default requirement (Art. 25).

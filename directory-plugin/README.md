@@ -23,9 +23,9 @@ by itself, and it sends no data to its author.
 The skills guide Claude, which uses the tools that you already allow, for
 example to read files and git history.
 
-The [source repository](https://github.com/voiji/voiji-skills) also holds a
-version of `luminous` with an automatic detector. In this version, Claude does that
-scan by reading.
+The source repository on GitHub, voiji/voiji-skills, also holds a version of
+`luminous` with an automatic detector. In this version, Claude does that scan by
+reading.
 
 ## License
 

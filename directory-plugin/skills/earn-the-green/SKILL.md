@@ -122,8 +122,8 @@ signatures.
   looked exactly like a result. The team discarded them.
 - A unit test failed at a load of 12 and passed three times at a load of 17.
   The higher load disproved "it fails under load" and forced a search for the
-  real cause. The test stubbed `requestAnimationFrame` but not
-  `performance.now`, so it measured the machine and not the animation.
+  real cause. The test replaced the animation callback with a stub but
+  kept the real clock, so it measured the machine and not the animation.
 - To tell a flaky test from a defect, run it again under harsher conditions.
   Never run it again and again until it goes green.
 

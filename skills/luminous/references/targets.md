@@ -1,6 +1,6 @@
 # Targets — what you are auditing decides how
 
-The four audit passes in audit.md were written for code. Most requests outside a repository arrive as a URL, a screenshot, or a design file. The questions stay the same: *what does the user believe that is false, what did they do that they did not choose, how hard is the honest choice*. But the evidence that you can gather changes, and so does the confidence that you can claim.
+The four audit passes in the audit reference were written for code. Most requests outside a repository arrive as a URL, a screenshot, or a design file. The questions stay the same: *what does the user believe that is false, what did they do that they did not choose, how hard is the honest choice*. But the evidence that you can gather changes, and so does the confidence that you can claim.
 
 | | Code | Live URL | Screenshot / recording | Figma / design file |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ The four audit passes in audit.md were written for code. Most requests outside a
 
 ## Code repository or diff
 
-Follow audit.md as written. Run the scanner first, and cite `file:line`.
+Follow the audit reference as written. Run the scanner first, and cite `file:line`.
 
 ## Live URL
 
@@ -43,7 +43,7 @@ Read the frames with the available design tool: frame names, layer text, compone
 - Examine component variants and default states. A checkbox component placed in its "checked" variant is a designed default.
 - Placeholder content is common in design files. "Only 3 left" or "1,204 people bought this" in a mockup is `signal`, with a note: the design implies a claim that the build must be able to back. The design stage is the cheapest moment to raise it.
 
-A design-stage audit is a `redesign` opportunity. Nothing is shipped yet, so propose the honest version of the frame, not a list of defects (redesign.md).
+A design-stage audit is a `redesign` opportunity. Nothing is shipped yet, so propose the honest version of the frame, not a list of defects (see the redesign reference).
 
 ## Reporting across target types
 

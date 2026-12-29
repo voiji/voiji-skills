@@ -118,14 +118,14 @@ earn-the-green skill).
 
 Present the findings as a short list, the most misleading first. Example:
 
-```
-README.md:42 [stale_wording]
-  claim:    "Retries happen three times before the job is dropped."
-  now:      five attempts
-  evidence: src/queue/retry.ts:12  const MAX_ATTEMPTS = 5;
-  why:      MAX_ATTEMPTS is the only bound on the retry loop at retry.ts:30.
-  rewrite:  "Retries happen five times before the job is dropped."
-```
+- **Queue guide, line 42, `stale_wording`**
+  - Claim: "Retries happen three times before the job is dropped."
+  - Now: five attempts
+  - Evidence: line 12 of the retry module sets `MAX_ATTEMPTS` to 5.
+  - Why: `MAX_ATTEMPTS` is the only bound on the retry loop at line 30.
+  - Rewrite: "Retries happen five times before the job is dropped."
+
+In a real finding, give the full path of each file with its line number.
 
 ## No guessing
 

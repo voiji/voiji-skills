@@ -4,7 +4,7 @@ Purpose: give findings a regulatory anchor, so that fixes can be justified upstr
 
 Last reviewed: 14 December 2026. Laws in this area changed several times in 2025–2026, and more is pending. The justification of a finding can depend on the current status of a specific rule. In that case, look up that status (web search) before you cite the rule in a deliverable. Flag anything jurisdiction-critical for the team's counsel. Entries marked *pending* or *not in force* must never be cited as binding.
 
-Pattern ids below are taxonomy ids (taxonomy.md).
+Pattern ids below are taxonomy ids (see the taxonomy reference).
 
 ## United States
 
@@ -31,7 +31,7 @@ Pattern ids below are taxonomy ids (taxonomy.md).
 - DSA Art. 25: online platforms must not design interfaces that deceive, manipulate, or materially distort users' decisions. It applies to platforms. It yields to UCPD/GDPR where those already cover the practice.
 - DMA: anti-circumvention and consent-choice rules for designated gatekeepers.
 - Digital Fairness Act: pending, not law. The Commission adopted its proposal on 11 November 2026. The proposal targets dark patterns, addictive design, subscription traps, and unfair personalization. It still has to pass Parliament and Council. Mention it only as direction of travel.
-- Germany §312k BGB: the *Kündigungsbutton*. Online-terminable consumer subscriptions must offer a permanently visible two-step cancellation button. It is the strictest codified symmetry rule. The design spec in commerce.md satisfies it.
+- Germany §312k BGB: the *Kündigungsbutton*. Online-terminable consumer subscriptions must offer a permanently visible two-step cancellation button. It is the strictest codified symmetry rule. The design spec in the commerce reference satisfies it.
 - Poland: the consumer authority UOKiK treats dark patterns as unfair market practices under existing law. It issued decisions and fines over practices such as automatic basket additions and pressure tactics. Look up the specific decision before you cite one.
 
 ## Elsewhere (spot anchors)

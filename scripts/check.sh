@@ -86,6 +86,18 @@ if hits=$(grep -rnEi --include='*.md' --include='*.json' "$words" directory-plug
 else
 	ok "directory-plugin: no commands, install steps, variables, or agent file names in the text"
 fi
+# Once the plugin is live, the directory also refuses an update if the text has code blocks or
+# anything that looks like a web address. A bare file name such as copy.md can look like one, so
+# only paths such as references/copy.md pass here.
+hits=$(find directory-plugin -name '*.md' | while read -r file; do
+	sed -E 's#references/[a-z]+\.md##g' "$file" | grep -nE '```|~~~|://|[A-Za-z0-9_-]\.[A-Za-z]{2,}' | sed "s#^#$file:#"
+done)
+if [ -n "$hits" ]; then
+	printf '%s\n' "$hits"
+	bad "directory-plugin: the text above has a code block or looks like a web address. Say it in words."
+else
+	ok "directory-plugin: no code blocks or web addresses in the text"
+fi
 for dir in skills/*/; do
 	name=$(basename "$dir")
 	grep -q "\`$name\`" directory-plugin/README.md || bad "$name: directory-plugin/README.md does not list it"
