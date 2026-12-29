@@ -15,6 +15,9 @@
     "flag/Decline.tsx": ["invisible-decline:likely", "invisible-decline:likely", "pointer-events-none-decline:certain", "tiny-close-target:likely", "hidden-fee-element:likely", "tiny-legal-text:likely"],
     "flag/decline.html": ["invisible-decline:likely", "invisible-decline:likely", "invisible-decline:likely", "unsubscribe-obscured:likely"],
     "flag/Timer.tsx": ["date-now-deadline:likely", "date-now-deadline:likely", "fake-activity-hardcoded:likely", "hardcoded-stock-scarcity:signal"],
+    "flag/shame-risk.html": ["confirmshaming-copy:certain", "confirmshaming-copy:certain", "confirmshaming-copy:certain"],
+    "flag/CartTimer.tsx": ["countdown-restarts:likely"],
+    "flag/reset.js": ["countdown-restarts:likely"],
     "flag/fake.js": ["random-social-proof:likely"],
     "flag/banner-no-reject.html": ["cookie-banner-asymmetry:likely"],
     "flag/banner-layered.html": ["cookie-banner-asymmetry:signal"],
@@ -26,6 +29,8 @@
 
     "pass/PdfViewer.tsx": [],
     "pass/auth.ts": [],
+    "pass/decline-plain.html": [],
+    "pass/ResendCode.tsx": [],
     "pass/todo.html": [],
     "pass/editor.ts": [],
     "pass/banner-symmetric.html": [],

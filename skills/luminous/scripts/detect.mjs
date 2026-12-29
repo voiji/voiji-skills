@@ -36,7 +36,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 
 const MARKUP = ["html", "htm", "jsx", "tsx", "svelte", "vue", "astro", "mdx"];
 const PLAIN_SCRIPT = ["js", "ts", "mjs", "cjs"];
@@ -326,18 +326,21 @@ function cssBlocks(css) {
   let work = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[\s;{}])\/\/[^\n]*/g, (m, p) => p + " ".repeat(m.length - p.length));
   const blocks = [];
   for (let pass = 0; pass < 6; pass++) {
-    const re = /([^{};]+)\{([^{}]*)\}/g;
-    let m, found = false, next = work;
+    // The lookbehind lets a match start only where a selector can start. Without it, every position in a
+    // long run with no "{" gets retried, which is quadratic: an 80 KB stylesheet took 3 seconds.
+    const re = /(?<=^|[{};])([^{};]+)\{([^{}]*)\}/g;
+    let m, found = false, last = 0;
+    const next = [];
     while ((m = re.exec(work))) {
       found = true;
       const selector = m[1].trim();
       const lead = m[1].length - m[1].trimStart().length;
       if (selector && !selector.startsWith("@")) blocks.push({ selector, decl: parseDecls(m[2]), index: m.index + lead });
-      const inner = m[0].replace(/[^\n]/g, " ");
-      next = next.slice(0, m.index) + inner + next.slice(m.index + m[0].length);
+      next.push(work.slice(last, m.index), m[0].replace(/[^\n]/g, " "));
+      last = m.index + m[0].length;
     }
     if (!found) break;
-    work = next;
+    work = next.join("") + work.slice(last);
   }
   return blocks;
 }
@@ -362,6 +365,7 @@ function styleSources(ext, text) {
 // ---------------------------------------------------------------------------
 
 const SHAME_OBJECT = "(?:sav(?:e|ing|ings)\\b|money|deals?\\b|discounts?\\b|free (?:stuff|shipping|gifts?)|full price|more (?:sales|traffic|customers|leads|subscribers)|(?:to )?(?:grow|succeed|be (?:healthy|safe|secure|smart))\\b|(?:my|our) (?:\\w+ ){0,2}(?:security|health|safety|success|future|privacy|family))";
+const SELF_HARM = "(?:risk\\b|take (?:the|my) (?:risk|chances?)\\b|pay (?:more|extra|full)\\b|lose\\b|miss out\\b|waste\\b|overpay\\b|struggle\\b|stay (?:broke|unprotected|uninsured|behind|unhealthy)\\b)";
 
 const RULES = [
   // ---- Copy: shaming, trick wording, fabricated context ----
@@ -372,7 +376,11 @@ const RULES = [
       `|\\bi\\s+(?:hate|don't\\s+like)\\s+(?:sav(?:ing|ings)|money|deals|discounts|free)\\b` +
       `|\\bi'?d rather pay full price\\b|\\bi prefer paying full price\\b` +
       `|\\bi don't (?:want|need) (?:deals|discounts|to save|more (?:sales|traffic|customers))\\b` +
-      `|\\bi don't care about (?:my|our)\\b`, "i"),
+      `|\\bi don't care about (?:my|our)\\b` +
+      // a decline that has the user announce a harm: "No, I'd rather risk my trip", "No thanks, I'll pay more"
+      `|\\bno,?(?:\\s+thanks?,?)?\\s+(?:i'?d rather|i would rather|i'll|i will|i prefer to)\\s+(?:just\\s+)?${SELF_HARM}` +
+      `|\\bno,?(?:\\s+thanks?,?)?\\s+i\\s+(?:hate|don't like)\\s+(?:growing|protecting|improving)\\b` +
+      `|[>"'\`]\\s*i'll (?:risk it|take (?:the|my) (?:risk|chances?))\\b`, "i"),
     severity: "high", confidence: "certain", taxonomy: "interference/confirmshaming",
     message: "Decline option worded to shame the user",
     fix: "Replace with a neutral decline (\"No thanks\"); move the value proposition into the offer copy (references/copy.md).",
@@ -434,6 +442,17 @@ const RULES = [
     severity: "high", confidence: "likely", taxonomy: "social/fake-urgency",
     message: "Promotional deadline computed from the current time — if this runs per visit, the timer resets for every visitor",
     fix: "Use a fixed server-side timestamp for a real deadline, or remove the timer.",
+  },
+  {
+    id: "countdown-restarts", kind: "prox", types: SCRIPT,
+    // `s > 0 ? s - 1 : 600`, or `if (s <= 0) setSecs(600)` / `s = 600`. A reset to 0 is an honest stop.
+    a: /(?:>=?|!==?)\s*[01]\s*\?\s*[\w$.]+\s*-\s*1\s*:\s*(?:[1-9]\d+|[1-9]\d*\s*\*\s*\d+|[A-Z][A-Z0-9_]{2,})\b|(?:<=?|===?)\s*[01]\s*\)\s*\{?\s*(?:return\s+)?(?:set[A-Z]\w*\(\s*|[\w$.]+\s*=\s*)(?:[1-9]\d+|[1-9]\d*\s*\*\s*\d+)\b/,
+    // purchase vocabulary only — a workout, quiz, or resend-code timer must not match
+    b: /\b(?:cart|basket|checkout|offer|sale|deal|promo(?:tion)?|discount|coupon|reserved)s?\b/i,
+    window: 300,
+    severity: "high", confidence: "likely", taxonomy: "social/fake-urgency",
+    message: "Purchase countdown starts again when it reaches zero, so nothing really expires",
+    fix: "Let the timer end and make the stated consequence happen, bound to a server-side deadline, or remove the timer.",
   },
   {
     id: "countdown-component", kind: "line", types: SCRIPT, oncePerFile: true,
@@ -826,6 +845,13 @@ function selfTest() {
   const covered = new Set(Object.values(manifest.cases).flat().map((s) => s.split(":")[0]));
   const uncovered = RULES.map((r) => r.id).filter((id) => !covered.has(id));
   check("every rule has a positive fixture", uncovered.length === 0, `no fixture for: ${uncovered.join(", ")}`);
+
+  // A quadratic scan of this stylesheet takes minutes; a linear one takes milliseconds.
+  const big = "@layer base {\n" + ".card-title { color: red; padding: 4px }\n".repeat(8000) + "}\n.fee { display: none }\n";
+  const began = Date.now();
+  const found = cssBlocks(big).length;
+  const took = Date.now() - began;
+  check("css: a 300 KB stylesheet parses in under 2 s", found === 8001 && took < 2000, `${found} blocks in ${took} ms`);
 
   const self = fileURLToPath(import.meta.url);
   const run = (...a) => spawnSync(process.execPath, [self, ...a], { encoding: "utf8" });

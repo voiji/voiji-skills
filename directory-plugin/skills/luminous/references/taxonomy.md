@@ -163,7 +163,7 @@ Fabricated social or temporal context that pressures the decision.
 ### social/fake-urgency
 Countdown timers that reset, and "offer ends soon" with no real deadline.
 - Mechanism: loss aversion under time pressure suppresses deliberation.
-- Detect: `countdown-component` is a signal. Make sure that the deadline is real. `date-now-deadline` finds a promotional deadline computed from the current time. If that code runs client-side, the deadline resets per visit. `urgency-copy-cluster` is a signal. The truth test: is there a server-side fact that makes the deadline real?
+- Detect: `countdown-component` is a signal. Make sure that the deadline is real. `date-now-deadline` finds a promotional deadline computed from the current time. If that code runs client-side, the deadline resets per visit. `countdown-restarts` finds a purchase timer that starts again at zero. `urgency-copy-cluster` is a signal. The truth test: is there a server-side fact that makes the deadline real?
 - Severity: high for a fake deadline. A real deadline is not a finding. In both cases, state what you did to test the deadline.
 - Honest replacement: real deadlines, honestly enforced, or standing offers ("10% off your first order").
 
@@ -214,6 +214,7 @@ The table gives every scanner rule, the pattern that it maps to, and the grade t
 | `hardcoded-stock-scarcity` | social/fake-scarcity | medium / signal | |
 | `random-social-proof` | social/fake-social-proof | critical / likely | make sure that the value is displayed |
 | `date-now-deadline` | social/fake-urgency | high / likely | promotional vocabulary only |
+| `countdown-restarts` | social/fake-urgency | high / likely | purchase vocabulary near the timer only |
 | `countdown-component` | social/fake-urgency | medium / signal | once per file |
 | `prechecked-marketing` | interference/preselection | high / certain | `likely` for a default traced through state |
 | `prechecked-paid-addon` | sneaking/sneak-into-basket | critical / likely | `signal` for a control with no price near it |

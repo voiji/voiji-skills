@@ -1,6 +1,6 @@
 # voiji-skills
 
-Seven agent skills for Claude Code and other agents that read `SKILL.md` files.
+Six agent skills for Claude Code and other agents that read `SKILL.md` files.
 Each skill turns a failure that happened in real agent work into a method that
 an agent can follow.
 
@@ -8,22 +8,25 @@ an agent can follow.
 
 | Skill | What it does |
 |---|---|
-| `latent-affordances` | Compares what the team remembers with what the git history records. The gap shows capabilities that the project paid for and forgot. |
-| `affordance-probe` | Compares what the product claims with what the code can do. It works without git history. |
+| `affordance-probe` | Compares what the product claims with what the code can do. With git history, it also finds what the team built and forgot. |
 | `earn-the-green` | Audits a passing test, gate, or CI run before anyone relies on it. |
 | `park-with-a-condition` | Makes deferred work come back, because each deferral names a condition that a script can test. |
 | `one-fact-one-place` | Finds one fact computed in two places, where the copies can silently disagree. |
-| `luminous` | Finds dark patterns in a UI, grades them, and replaces them with honest designs. It includes a detector script with 27 rules. |
+| `luminous` | Finds dark patterns in a UI, grades them, and replaces them with honest designs. It includes a detector script with 28 rules. |
 | `doc-drift-review` | Finds documentation and comments that a code change made untrue, each with cited evidence and a rewrite. |
 
-The skills refer to each other. For example, `one-fact-one-place` asks for an
-oracle that `earn-the-green` can audit. The non-goals of `latent-affordances`
+The skills refer to each other. For example, `one-fact-one-place` asks for a
+test that `earn-the-green` can audit. The non-goals of `affordance-probe`
 use the conditions of `park-with-a-condition`. Each skill works alone, but the
 set is stronger together.
 
 `doc-drift-review` needs no install beyond this plugin. For the same review as a
 gate, see [docledger](https://github.com/voiji/docledger). It adds a program
 that checks every line that a finding cites.
+
+Version 0.2.0 merged `latent-affordances` into `affordance-probe`. If you
+installed `latent-affordances` alone with the skills CLI, install
+`affordance-probe` instead.
 
 ## Install
 
@@ -54,17 +57,13 @@ point.
 
 ## Notes for contributors
 
-The skills `latent-affordances` and `affordance-probe` each hold a copy of
-`references/lenses.md`. The two copies are identical on purpose, so that each
-skill installs alone. If you change one copy, copy it to the other.
-
 Run the repository checks before you push. CI runs the same file:
 
 ```
 sh scripts/check.sh
 ```
 
-It compares the two copies of `lenses.md`. It makes sure that every skill has a
+It makes sure that every skill has a
 `SKILL.md`, and that the README and the plugin manifest name it. It also runs
 the `luminous` self-test.
 
