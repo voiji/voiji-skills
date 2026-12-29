@@ -19,10 +19,8 @@ A deferral names a condition, never a plan.
 
 Here is an example of the failure, from a suppression file:
 
-```
-// THIS ENTRY EXPIRES WITH THE FIX. Branch fix/some-branch owns it;
-// delete this override when that lands.
-```
+> THIS ENTRY EXPIRES WITH THE FIX. Branch fix/some-branch owns it; delete this
+> override when that lands.
 
 Nobody ever created that branch. A different change fixed the defect, and the
 lint rule stopped firing. The override stayed for weeks, because its trigger

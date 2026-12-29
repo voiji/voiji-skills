@@ -1,6 +1,6 @@
 # Taxonomy of deceptive patterns
 
-This file organizes the types under five strategy headings: sneaking, obstruction, interface interference, forced action, and social engineering. These headings are the top-level vocabulary of the ontology work by Gray et al. The Brignull (deceptive.design) type names sit inside them, because regulators and practitioners use those names. The heading that a type sits under is a practical choice for this skill. It is not a claim of one-to-one correspondence with a published taxonomy. If a report must match a specific academic or regulatory scheme, map the ids to that scheme explicitly. Each entry gives what the pattern is, the psychological mechanism that it exploits, and how to detect it. Detection uses code, copy, and flow signals, with detector rule ids for the cases that the deterministic scanner covers. Each entry also gives the default severity and the honest replacement that keeps the underlying business goal.
+This file organizes the types under five strategy headings: sneaking, obstruction, interface interference, forced action, and social engineering. These headings are the top-level vocabulary of the ontology work by Gray et al. The Brignull type names sit inside them, because regulators and practitioners use those names. The heading that a type sits under is a practical choice for this skill. It is not a claim of one-to-one correspondence with a published taxonomy. If a report must match a specific academic or regulatory scheme, map the ids to that scheme explicitly. Each entry gives what the pattern is, the psychological mechanism that it exploits, and how to detect it. Detection uses code, copy, and flow signals, with detector rule ids for the cases that the deterministic scanner covers. Each entry also gives the default severity and the honest replacement that keeps the underlying business goal.
 
 A note on ids: cite the pattern in findings as `strategy/pattern-name`, for example `sneaking/hidden-costs`. Scanner rule ids (`prechecked-paid-addon`) are a different namespace. They name a mechanical tell, and each one maps to one pattern id. The rule index at the end of this file gives the full mapping, with the grade that each rule emits.
 
@@ -22,20 +22,20 @@ A low advertised price. Fees, shipping, or "service charges" appear only at the 
 - Mechanism: sunk-cost. After users invest effort, they complete the purchase anyway.
 - Detect: fee/shipping/tax elements styled invisible (`hidden-fee-element`). Totals that change between steps without a new user choice. An advertised price ≠ the first-screen-complete price.
 - Severity: critical for fees concealed until commitment. High for fees that are only delayed.
-- Honest replacement: an all-in price display up front, or a clearly itemized estimate on the first pricing surface. (US: junk-fee rules. See legal.md.)
+- Honest replacement: an all-in price display up front, or a clearly itemized estimate on the first pricing surface. (US: junk-fee rules. See the legal reference.)
 
 ### sneaking/fake-reference-pricing
 A strikethrough "was" price, "RRP", or percentage-off claim at a price that the product never really sold at.
 - Mechanism: anchoring. The invented reference price makes the real price read as a bargain.
 - Detect: no deterministic rule. Look for reference prices that are literals or computed from the sale price (`price * 1.4`), not read from price history. Also look for permanent "sales".
 - Severity: high.
-- Honest replacement: a reference price from real price history. In the EU, an announced reduction must reference the lowest price of the preceding 30 days (legal.md).
+- Honest replacement: a reference price from real price history. In the EU, an announced reduction must reference the lowest price of the preceding 30 days (see the legal reference).
 
 ### sneaking/hidden-subscription
 A purchase or "free trial" silently enrolls the user in recurring billing.
 - Mechanism: framing ("free") + concealment of the negative-option term.
 - Detect: trial/subscribe signup code with no adjacent disclosure of the renewal price and date. A missing cancel path in the codebase (`missing-cancel-path`). Renewal terms in tiny type (`tiny-legal-text`).
-- Severity: critical. This is ROSCA/UCPD territory (legal.md).
+- Severity: critical. This is ROSCA/UCPD territory (see the legal reference).
 - Honest replacement: state the renewal price + date at the point of consent. Send a pre-renewal reminder email. Make cancellation as easy as signup. Expect trial starts to drop. Judge the change on revenue net of refunds, chargebacks and complaints, not on trial starts alone.
 
 ### sneaking/bait-and-switch
@@ -54,8 +54,8 @@ Barriers on the path that the user wants. The path that the company wants has no
 ### obstruction/hard-to-cancel (roach motel)
 Easy in, hard out. Cancellation requires calls, chat queues, multi-screen retention gauntlets, or re-authentication that signup never asked for.
 - Mechanism: effort asymmetry. Users defer, and billing continues.
-- Detect: the symmetry test (commerce.md). Count the steps, required inputs, and modalities for signup vs. cancel. A ratio > 2 is a finding. A modality change (web in, phone out) is automatically high. Code signals: `missing-cancel-path`, `history-trap`, `unsubscribe-obscured`, retention modals stacked in the cancel route, and `cancel-flow-guilt` copy.
-- Severity: high. It is critical where a specific rule mandates the exit: DE §312k Kündigungsbutton, the EU withdrawal function for contracts with a 14-day withdrawal right, and US state auto-renewal laws (legal.md). The FTC's federal click-to-cancel rule is not in force. Do not cite it.
+- Detect: the symmetry test (see the commerce reference). Count the steps, required inputs, and modalities for signup vs. cancel. A ratio > 2 is a finding. A modality change (web in, phone out) is automatically high. Code signals: `missing-cancel-path`, `history-trap`, `unsubscribe-obscured`, retention modals stacked in the cancel route, and `cancel-flow-guilt` copy.
+- Severity: high. It is critical where a specific rule mandates the exit: DE §312k Kündigungsbutton, the EU withdrawal function for contracts with a 14-day withdrawal right, and US state auto-renewal laws (see the legal reference). The FTC's federal click-to-cancel rule is not in force. Do not cite it.
 - Honest replacement: cancel in ≤ the steps of signup, on the same channel. One clearly-labeled retention offer is acceptable. It must be skippable in one action. Retention effort moves to the offer itself and to winback after a clean exit.
 
 ### obstruction/comparison-prevention
@@ -70,7 +70,7 @@ Real money is converted to gems, coins or credits. Their bundle sizes never matc
 - Mechanism: decoupling payment from spending. Leftover balances prompt the next purchase.
 - Detect: no deterministic rule. Compare bundle sizes with item prices. Look for spend points with no fiat equivalent.
 - Severity: medium. High where minors are the audience.
-- Honest replacement: fiat equivalents at spend points and bundles that map to actual purchasables (commerce.md).
+- Honest replacement: fiat equivalents at spend points and bundles that map to actual purchasables (see the commerce reference).
 
 ### obstruction/forced-registration
 An account is demanded where the task does not require one (guest checkout absent).
@@ -89,7 +89,7 @@ The presentation itself is manipulated. What is visible, legible, or apparently 
 Defaults set to the company-favored option: pre-checked marketing consent, a preselected premium tier, "share my data" on by default.
 - Mechanism: default effect. It is the strongest single lever in choice architecture.
 - Detect: `prechecked-marketing`, `prechecked-consent-hidden`, `preselected-premium-plan`.
-- Severity: high for consent (invalid under GDPR, legal.md). Low-medium for plan defaults with clear disclosure.
+- Severity: high for consent (invalid under GDPR, see the legal reference). Low-medium for plan defaults with clear disclosure.
 - Honest replacement: consent boxes default to unchecked, full stop. Plan defaults can favor the recommended tier on two conditions: the recommendation is honest, and switching is one click.
 
 ### interference/visual-interference
@@ -104,12 +104,12 @@ Language engineered to be misread: double negatives, opt-out framed as opt-in, m
 - Mechanism: skim reading + syntactic complexity.
 - Detect: `double-negative-optout`. Forms where adjacent checkboxes have opposite polarity (one means yes-contact, the next means no-contact).
 - Severity: medium-high.
-- Honest replacement: every checkbox affirmative and parallel: "Email me product updates" ☐. See copy.md for rewrite recipes.
+- Honest replacement: every checkbox affirmative and parallel: "Email me product updates" ☐. See the copy reference for rewrite recipes.
 
 ### interference/confirmshaming
 The decline option is worded to shame: "No thanks, I hate saving money."
 - Mechanism: ego threat + social desirability.
-- Detect: `confirmshaming-copy`: a lexicon of self-deprecating declines, scanned in markup, scripts and locale JSON. It matches known phrasings only. Reading finds novel shaming copy (audit.md pass 2).
+- Detect: `confirmshaming-copy`: a lexicon of self-deprecating declines, scanned in markup, scripts and locale JSON. It matches known phrasings only. Reading finds novel shaming copy (pass 2 of the audit reference).
 - Severity: high. It is also reputationally corrosive, because people take screenshots of these.
 - Honest replacement: "No thanks." Nothing else. The value proposition of the offer belongs in the offer copy, not in the exit.
 
@@ -118,7 +118,7 @@ Ads styled as content, menu links, or buttons that offer a file.
 - Mechanism: learned-convention hijack.
 - Detect: `disguised-ad-iframe` (signal). Several buttons that offer the same file on one page, where only one is real.
 - Severity: medium. High on software portals where the fake button delivers malware-adjacent programs.
-- Honest replacement: persistent visible "Ad"/"Sponsored" labels that meet FTC native-advertising guidance (legal.md).
+- Honest replacement: persistent visible "Ad"/"Sponsored" labels that meet FTC native-advertising guidance (see the legal reference).
 
 ---
 
@@ -130,7 +130,7 @@ The user must do something undesirable to get what they came for.
 Maximal data disclosure, extracted through defaults, bundled consent, or settings mazes.
 - Mechanism: bundling. One "Agree" covers service terms *and* data sale.
 - Detect: consent flows where refusing data processing takes more steps than accepting (`cookie-banner-asymmetry` is the surface form). A single consent for functionally distinct purposes.
-- Severity: high. GDPR granularity requirements apply (consent.md, legal.md).
+- Severity: high. GDPR granularity requirements apply (see the consent and legal references).
 - Honest replacement: purpose-granular toggles, symmetric accept/reject, privacy-protective defaults.
 
 ### forced-action/nagging
@@ -151,7 +151,7 @@ The paid relationship continues by default after the context that justified it e
 Contact access is requested for one purpose and used to message the user's contacts in their name.
 - Mechanism: consent scope violation.
 - Detect: contact-import flows followed by send-on-behalf code paths. Manual review.
-- Severity: critical. The LinkedIn Add Connections settlement is the precedent (legal.md).
+- Severity: critical. The LinkedIn Add Connections settlement is the precedent (see the legal reference).
 - Honest replacement: an explicit preview of exactly what will be sent, and to whom, with opt-in per batch.
 
 ---
@@ -170,9 +170,9 @@ Countdown timers that reset, and "offer ends soon" with no real deadline.
 ### social/fake-scarcity
 Invented claims such as "Only 3 left!" and "17 people have this in their cart".
 - Mechanism: scarcity heuristic.
-- Detect: `hardcoded-stock-scarcity`: literal counts in source, not bound to data (signal). `random-social-proof`: `Math.random()` next to a stock/viewer counter (critical/likely). Make sure that the random value reaches the display.
+- Detect: `hardcoded-stock-scarcity`: literal counts in source, not bound to data (signal). `random-social-proof`: a random-number call next to a stock/viewer counter (critical/likely). Make sure that the random value reaches the display.
 - Severity: critical for counts fabricated at runtime. Signal for hardcoded counts: a hardcoded count can be a placeholder, so find out which.
-- Honest replacement: bind the count to real inventory. Show it only for stock that is genuinely low. Real scarcity is legal and effective. Fabricated scarcity is a UCPD blacklist item (legal.md).
+- Honest replacement: bind the count to real inventory. Show it only for stock that is genuinely low. Real scarcity is legal and effective. Fabricated scarcity is a UCPD blacklist item (see the legal reference).
 
 ### social/fake-social-proof
 Fabricated reviews, testimonials, and activity feeds ("Anna from Berlin just bought…").

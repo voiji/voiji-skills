@@ -92,7 +92,7 @@ real deadline or a standing first-order discount" is a fix.
 
 Grade every finding on two independent axes. The scanner,
 `references/taxonomy.md`, and this list use the same grades. If they disagree,
-the rule index at the end of taxonomy.md is the source of truth.
+the rule index at the end of the taxonomy reference is the source of truth.
 
 Severity is user harm × intent × legal exposure:
 
@@ -197,6 +197,9 @@ Load the reference that owns the surface. Load
 [references/taxonomy.md](references/taxonomy.md) whenever you classify or grade
 a finding precisely.
 
+The reference files name each other in words. For example, "the legal reference"
+is `references/legal.md`.
+
 - [references/consent.md](references/consent.md): cookie banners, privacy
   consent, and preselection. It states what symmetric consent requires.
 - [references/commerce.md](references/commerce.md): checkout, pricing display,
@@ -212,13 +215,12 @@ a finding precisely.
 Audit and review findings use this shape. Write one block per finding, ordered
 by severity:
 
-```
-[SEVERITY/confidence] pattern-name (taxonomy id) — file:line, URL + step, or frame
-  Evidence: the exact copy, code excerpt, or measured asymmetry
-  Mechanism: what the user falsely believes or is coerced into
-  Fix: the honest replacement, preserving <business goal>
-  Exposure: relevant regulation, if any (see legal.md)
-```
+- **[SEVERITY/confidence] Pattern name (taxonomy id)**, then the place: file and
+  line, URL and step, or frame
+  - Evidence: the exact copy, code excerpt, or measured asymmetry
+  - Mechanism: what the user falsely believes or is coerced into
+  - Fix: the honest replacement, and the business goal that it keeps
+  - Exposure: relevant regulation, if any (see the legal reference)
 
 End every audit with three parts:
 
